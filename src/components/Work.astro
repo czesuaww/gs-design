@@ -1,5 +1,6 @@
 ---
 import type { Dict } from '../i18n/pl';
+import { withBase } from '../paths';
 import CaseStudy from './CaseStudy.astro';
 import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
@@ -38,7 +39,7 @@ const single = items.length === 1;
           <div class="shot" data-live>
             <div class="shot-window">
               {item.image ? (
-                <img src={item.image} alt="" width="1600" height="900" loading="lazy" decoding="async" draggable="false" class="h-full w-full object-cover" />
+                <img src={withBase(item.image)} alt="" width="1600" height="900" loading="lazy" decoding="async" draggable="false" class="h-full w-full object-cover" />
               ) : (
                 <Sketch variant={index % 3} />
               )}

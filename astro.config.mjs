@@ -2,10 +2,15 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
+/** Podgląd na GitHub Pages stoi w podkatalogu. Zwykły `npm run build` buduje wersję na OVH. */
+const preview = process.env.GITHUB_PAGES === 'true';
+const base = preview ? '/gs-design' : '';
+
 export default defineConfig({
-  site: 'https://gsdesign.pl',
+  site: preview ? 'https://czesuaww.github.io' : 'https://gsdesign.pl',
+  base: base || '/',
   trailingSlash: 'always',
-  redirects: { '/': '/pl/' },
+  redirects: { '/': `${base}/pl/` },
   build: { inlineStylesheets: 'always' },
   integrations: [
     sitemap({

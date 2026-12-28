@@ -1,10 +1,11 @@
 import type { Dict } from './pl';
+import { withBase } from '../paths';
 
 export const en: Dict = {
   lang: 'en',
   locale: 'en_US',
-  path: '/en/',
-  privacyPath: '/en/privacy-policy/',
+  path: withBase('/en/'),
+  privacyPath: withBase('/en/privacy-policy/'),
   meta: {
     title: 'GS Design – websites for small businesses | Grzegorz Szwed',
     description:
@@ -153,6 +154,7 @@ export const en: Dict = {
       sending: 'Sending…',
       success: "Thank you, I'll reply within 24 hours.",
       error: 'The message could not be sent. Please try again or call me.',
+      preview: 'The form will work once the site moves to its final address. For now, call me or write on WhatsApp.',
     },
   },
   footer: {

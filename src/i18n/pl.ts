@@ -1,3 +1,5 @@
+import { withBase } from '../paths';
+
 interface ServiceItem {
   title: string;
   text: string;
@@ -23,8 +25,8 @@ interface WorkItem {
 export const pl = {
   lang: 'pl',
   locale: 'pl_PL',
-  path: '/pl/',
-  privacyPath: '/pl/polityka-prywatnosci/',
+  path: withBase('/pl/'),
+  privacyPath: withBase('/pl/polityka-prywatnosci/'),
   meta: {
     title: 'GS Design – strony internetowe dla firm | Grzegorz Szwed',
     description:
@@ -173,6 +175,7 @@ export const pl = {
       sending: 'Wysyłam…',
       success: 'Dziękuję, odpiszę w ciągu 24 godzin.',
       error: 'Nie udało się wysłać wiadomości. Spróbuj ponownie albo zadzwoń.',
+      preview: 'Formularz będzie działał, gdy strona trafi pod docelowy adres. Na razie zadzwoń albo napisz na WhatsApp.',
     },
   },
   footer: {

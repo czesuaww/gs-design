@@ -34,7 +34,7 @@ npm run build
 | Obrazek do udostępnień (1200×630) | `public/og.png` |
 | Logo na stronie | `src/components/Logo.astro`, ikona karty: `public/favicon.svg` |
 | Pliki logo na Facebooka, Instagram i dokumenty | `logo/` (nie trafiają na serwer) |
-| Wzory umów z klientem i instrukcja | `umowa/` (nie trafiają na serwer) |
+| Wzory umów z klientem i instrukcja | `umowa/` (tylko na dysku, poza repozytorium i serwerem) |
 | Dane SMTP formularza | `gs-private/config.php` (poza repozytorium) |
 
 ### Jak dodać realizację
@@ -91,6 +91,16 @@ cp config.example.php config.php
 ```
 
 W `gs-private/config.php` podmień `[SMTP_LOGIN]` na pełny adres skrzynki i `[SMTP_HASLO]` na jej hasło. Pole `to` to adres, na który mają przychodzić zapytania. Plik `config.php` jest w `.gitignore` – nie trafia do repozytorium.
+
+## Podgląd na GitHub Pages
+
+Każdy push na `main` buduje stronę i publikuje ją pod <https://czesuaww.github.io/gs-design/> (`.github/workflows/pages.yml`). Od wersji na OVH różni się tym, że:
+
+- stoi w podkatalogu `/gs-design`, dlatego ścieżki do stron i plików w komponentach przechodzą przez `withBase()` z `src/paths.ts`,
+- zamiast formularza pokazuje telefon i WhatsApp, bo Pages nie wykonuje PHP,
+- ma `noindex`, żeby nie konkurowała w Google z właściwą stroną.
+
+Ten sam build lokalnie: `GITHUB_PAGES=true npm run build`. Na OVH wgrywaj zawsze zwykły `npm run build`.
 
 ## Wdrożenie na hosting OVH
 

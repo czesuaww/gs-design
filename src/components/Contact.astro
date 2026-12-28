@@ -1,6 +1,7 @@
 ---
 import type { Dict } from '../i18n/pl';
 import { SITE } from '../config';
+import { IS_PREVIEW } from '../paths';
 import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
 
@@ -29,43 +30,51 @@ const handle = (url: string) => new URL(url).pathname.slice(1);
       </ul>
     </div>
 
-    <form
-      data-contact-form
-      data-sending={f.sending}
-      data-success={f.success}
-      data-error={f.error}
-      action="/contact.php"
-      method="POST"
-      class="rv flex flex-col gap-4 rounded-[1.75rem] bg-card p-5 sm:p-8 lg:self-start"
-    >
-      <input type="hidden" name="_language" value={t.lang} />
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+    {IS_PREVIEW ? (
+      <div class="rv flex flex-col gap-5 rounded-[1.75rem] bg-card p-5 sm:p-8 lg:self-start">
+        <p class="text-[1.0625rem]">{f.preview}</p>
+        <a href={`tel:${SITE.phone}`} class="btn w-full gap-2"><Icon name="phone" size={20} />{t.nav.call}</a>
+        <a href={SITE.whatsapp} target="_blank" rel="noopener" class="btn btn-ghost w-full gap-2"><Icon name="chat" size={20} />WhatsApp</a>
+      </div>
+    ) : (
+      <form
+        data-contact-form
+        data-sending={f.sending}
+        data-success={f.success}
+        data-error={f.error}
+        action="/contact.php"
+        method="POST"
+        class="rv flex flex-col gap-4 rounded-[1.75rem] bg-card p-5 sm:p-8 lg:self-start"
+      >
+        <input type="hidden" name="_language" value={t.lang} />
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
 
-      <label class={label}>
-        {f.name}
-        <input type="text" name="name" required autocomplete="given-name" class="field" />
-      </label>
-      <label class={label}>
-        {f.contact}
-        <input type="text" name="contact" required autocomplete="email" class="field" />
-      </label>
-      <label class={label}>
-        {f.industry}
-        <input type="text" name="industry" class="field" />
-      </label>
-      <label class={label}>
-        {f.message}
-        <textarea name="message" rows="4" required class="field resize-y"></textarea>
-      </label>
-      <label class="flex items-start gap-3 text-sm text-muted">
-        <input type="checkbox" name="consent" value="yes" required class="mt-0.5 size-6 shrink-0 accent-(--fill-mango)" />
-        <span>
-          {f.consentBefore}<a href={t.privacyPath} class="text-fg underline underline-offset-4">{f.consentLink}</a>{f.consentAfter}
-        </span>
-      </label>
-      <button type="submit" class="btn w-full disabled:opacity-60">{f.submit}</button>
-      <p data-form-status role="status" aria-live="polite" class="min-h-6 text-sm"></p>
-    </form>
+        <label class={label}>
+          {f.name}
+          <input type="text" name="name" required autocomplete="given-name" class="field" />
+        </label>
+        <label class={label}>
+          {f.contact}
+          <input type="text" name="contact" required autocomplete="email" class="field" />
+        </label>
+        <label class={label}>
+          {f.industry}
+          <input type="text" name="industry" class="field" />
+        </label>
+        <label class={label}>
+          {f.message}
+          <textarea name="message" rows="4" required class="field resize-y"></textarea>
+        </label>
+        <label class="flex items-start gap-3 text-sm text-muted">
+          <input type="checkbox" name="consent" value="yes" required class="mt-0.5 size-6 shrink-0 accent-(--fill-mango)" />
+          <span>
+            {f.consentBefore}<a href={t.privacyPath} class="text-fg underline underline-offset-4">{f.consentLink}</a>{f.consentAfter}
+          </span>
+        </label>
+        <button type="submit" class="btn w-full disabled:opacity-60">{f.submit}</button>
+        <p data-form-status role="status" aria-live="polite" class="min-h-6 text-sm"></p>
+      </form>
+    )}
   </div>
   </div>
 </section>

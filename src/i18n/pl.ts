@@ -120,7 +120,7 @@ export const pl = {
     prev: 'Poprzednie realizacje',
     next: 'Następne realizacje',
     items: [
-      { tag: 'Fryzjer mobilny', name: 'Mobilny Fryzjer Aga Olszówka', text: 'Strona wizytówka z ofertą i kontaktem, na własnej domenie z mailem firmowym.', url: 'https://fryzjeragaolszowka.pl', color: '#285a61', image: '/work/aga-komputer.webp', imageSmall: '/work/aga-komputer-960.webp', phone: '/work/aga-telefon-cennik.webp', phoneHero: '/work/aga-telefon.webp' },
+      { tag: 'Salon fryzjerski', name: 'Strefa Włosów Brzostek', text: 'Strona salonu z ofertą, cennikiem i numerami do obu fryzjerek.', url: 'https://czesuaww.github.io/strefa-wlosow/', color: '#c9a468', image: '/work/strefa-wlosow-komputer.webp', imageSmall: '/work/strefa-wlosow-komputer-960.webp', phone: '/work/strefa-wlosow-telefon-oferta.webp', phoneHero: '/work/strefa-wlosow-telefon.webp' },
       { tag: 'Projekt koncepcyjny · Warsztat', name: '[Nazwa realizacji]', text: '[Jedno zdanie o efekcie dla klienta]', url: '', color: '#8ecbff' },
       { tag: 'Projekt koncepcyjny · Noclegi', name: '[Nazwa realizacji]', text: '[Jedno zdanie o efekcie dla klienta]', url: '', color: '#6fe6bf' },
       { tag: 'Projekt koncepcyjny · Restauracja', name: '[Nazwa realizacji]', text: '[Jedno zdanie o efekcie dla klienta]', url: '', color: '#ff9560' },

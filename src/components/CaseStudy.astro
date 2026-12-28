@@ -1,6 +1,6 @@
 ---
 import type { Dict } from '../i18n/pl';
-import { withBase } from '../paths';
+import { displayUrl, withBase } from '../paths';
 
 interface Props {
   item: Dict['work']['items'][number];
@@ -13,7 +13,7 @@ const { item, link } = Astro.props;
 <article>
   <div class="case-stage rv" style={`--c: ${item.color}`}>
     <div class="case-desktop">
-      <div class="browser-bar" aria-hidden="true"><span>{new URL(item.url).hostname}</span></div>
+      <div class="browser-bar" aria-hidden="true"><span>{displayUrl(item.url)}</span></div>
       <img src={withBase(item.image!)} alt="" width="1600" height="900" loading="lazy" decoding="async" class="block h-auto w-full" />
     </div>
     {item.phone && <div class="case-phone"><img src={withBase(item.phone)} alt="" width="620" height="979" loading="lazy" decoding="async" class="block h-auto w-full" /></div>}

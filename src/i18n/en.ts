@@ -99,7 +99,7 @@ export const en: Dict = {
     prev: 'Previous projects',
     next: 'Next projects',
     items: [
-      { tag: 'Mobile hairdresser', name: 'Mobilny Fryzjer Aga Olszówka', text: 'A one-page website with the offer and contact details, on its own domain with a business email.', url: 'https://fryzjeragaolszowka.pl', color: '#285a61', image: '/work/aga-komputer.webp', imageSmall: '/work/aga-komputer-960.webp', phone: '/work/aga-telefon-cennik.webp', phoneHero: '/work/aga-telefon.webp' },
+      { tag: 'Hair salon', name: 'Strefa Włosów Brzostek', text: 'A salon website with services, a price list and phone numbers for both hairdressers.', url: 'https://czesuaww.github.io/strefa-wlosow/', color: '#c9a468', image: '/work/strefa-wlosow-komputer.webp', imageSmall: '/work/strefa-wlosow-komputer-960.webp', phone: '/work/strefa-wlosow-telefon-oferta.webp', phoneHero: '/work/strefa-wlosow-telefon.webp' },
       { tag: 'Concept project · Car workshop', name: '[Project name]', text: '[One line about the result for the client]', url: '', color: '#8ecbff' },
       { tag: 'Concept project · Guest house', name: '[Project name]', text: '[One line about the result for the client]', url: '', color: '#6fe6bf' },
       { tag: 'Concept project · Restaurant', name: '[Project name]', text: '[One line about the result for the client]', url: '', color: '#ff9560' },

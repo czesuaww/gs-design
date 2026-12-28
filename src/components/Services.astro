@@ -1,0 +1,45 @@
+---
+import type { Dict } from '../i18n/pl';
+import SectionHead from './SectionHead.astro';
+import Vignette from './Vignette.astro';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+
+/** Kolor i szerokość kafelka, w kolejności usług ze słownika. */
+const tiles = [
+  { color: 'mint', span: 'lg:col-span-2' },
+  { color: 'sky', span: 'lg:col-span-4' },
+  { color: 'sky', span: 'sm:col-span-2 lg:col-span-3' },
+  { color: 'orange', span: 'lg:col-span-3' },
+  { color: 'mint', span: 'lg:col-span-2' },
+  { color: 'sky', span: 'lg:col-span-2' },
+  { color: 'mango', span: 'lg:col-span-2' },
+];
+---
+
+<section id={t.ids.services} class="wrap section" data-section>
+  <SectionHead eyebrow={t.services.eyebrow} title={t.services.title} class="max-w-[46rem]" />
+  <ul class="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-14 lg:grid-cols-6">
+    {
+      t.services.items.map((item, index) => {
+        const { color, span } = tiles[index % tiles.length];
+        return (
+          <li class:list={['tile rv', span]} style={`--c: var(--fill-${color})${index > 1 ? '; --art: var(--fill-deep-2)' : ''}`}>
+            <div class="tile-in">
+              <div class="tile-art" data-live><Vignette index={index} /></div>
+              <div class="tile-text">
+                <h3 class="h3">{item.title}</h3>
+                <p class="mt-2 text-muted">{item.text}</p>
+                {item.link && <a href={`#${t.ids.hosting}`} class="link mt-1">{item.link}</a>}
+              </div>
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>

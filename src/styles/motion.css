@@ -1,0 +1,216 @@
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes word-up {
+  from {
+    transform: translateY(115%);
+  }
+}
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes draw-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes roam {
+  33% {
+    transform: translate(-14vw, 14vh) scale(1.12);
+  }
+  66% {
+    transform: translate(8vw, 22vh) scale(0.92);
+  }
+}
+@keyframes pan {
+  0%,
+  12% {
+    transform: translateY(0);
+  }
+  88%,
+  100% {
+    transform: translateY(-46%);
+  }
+}
+@keyframes spin-in {
+  from {
+    transform: rotate(-90deg) scale(0.4);
+  }
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--tx, 50%) var(--ty, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--tx, 50%) var(--ty, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Pętle działają tylko wtedy, gdy element widać na ekranie */
+  html.js [data-live]:not(.is-live),
+  html.js [data-live]:not(.is-live) * {
+    animation-play-state: paused !important;
+  }
+
+  /* Wejście hero */
+  .now {
+    animation: rise 0.8s var(--out) backwards;
+    animation-delay: var(--d, 0s);
+  }
+  .now-words .word > span {
+    animation: word-up 0.8s var(--out) backwards;
+    animation-delay: calc(var(--n) * 0.055s);
+  }
+
+  /* Wejście sekcji przy przewijaniu */
+  html.js .rv:not(.is-in) {
+    opacity: 0;
+  }
+  .rv.is-in {
+    animation: rise 0.8s var(--out) backwards;
+    animation-delay: var(--d, 0s);
+  }
+  html.js .rv-words:not(.is-in) .word > span {
+    transform: translateY(115%);
+  }
+  .rv-words.is-in .word > span {
+    animation: word-up 0.8s var(--out) backwards;
+    animation-delay: calc(var(--n) * 0.05s);
+  }
+  .step.is-in::before {
+    animation: draw-y 0.9s var(--out) 0.35s backwards;
+  }
+  @media (min-width: 64rem) {
+    .step.is-in::before {
+      animation-name: draw-x;
+    }
+  }
+
+  /* Postęp czytania strony */
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      animation: grow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  /* Pętle */
+  .blob-a {
+    animation: roam 34s ease-in-out infinite;
+  }
+  .blob-b {
+    animation: roam 42s ease-in-out infinite reverse;
+  }
+  .blob-c {
+    animation: roam 38s ease-in-out infinite -12s;
+  }
+  .pan {
+    animation: pan 9s ease-in-out infinite alternate;
+  }
+
+  /* Reakcje na kursor i dotyk */
+  .btn {
+    transition:
+      translate 0.25s var(--spring),
+      rotate 0.25s var(--spring),
+      scale 0.15s;
+  }
+  .btn:active,
+  .icon-btn:active,
+  .contact-tile:active {
+    scale: 0.96;
+  }
+  .icon-btn {
+    transition: scale 0.15s;
+  }
+  .logo-cursor {
+    transition: scale 0.3s var(--spring);
+  }
+  .tilt {
+    transition: rotate 0.35s var(--spring);
+  }
+  .faq-mark::after {
+    transition: rotate 0.3s var(--spring);
+  }
+  .shot-window {
+    transition: translate 0.4s var(--spring);
+  }
+  @media (hover: hover) {
+    .logo-link:hover .logo-cursor {
+      scale: 0.8;
+    }
+    .btn:hover {
+      translate: 0 -2px;
+    }
+    .tilt:hover {
+      rotate: 0deg;
+    }
+    .project:hover .shot-window {
+      translate: 0 -0.5rem;
+    }
+  }
+
+  /* Płynne rozwijanie odpowiedzi w FAQ */
+  @supports (interpolate-size: allow-keywords) {
+    .faq {
+      interpolate-size: allow-keywords;
+    }
+    .faq::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.35s var(--out),
+        content-visibility 0.35s allow-discrete;
+    }
+    .faq[open]::details-content {
+      height: auto;
+    }
+  }
+
+  /* Menu mobilne */
+  .menu[open] {
+    animation: rise 0.35s var(--out);
+  }
+  .menu[open] .menu-item {
+    animation: rise 0.5s var(--out) backwards;
+    animation-delay: calc(var(--n) * 0.04s + 0.05s);
+  }
+
+  /* Zmiana motywu: nowy motyw rozlewa się kołem od przycisku */
+  html.is-theming::view-transition-old(root) {
+    animation: none;
+  }
+  html.is-theming::view-transition-new(root) {
+    animation: theme-reveal 0.65s var(--morph);
+  }
+  .is-switching svg {
+    animation: spin-in 0.4s var(--spring);
+  }
+}

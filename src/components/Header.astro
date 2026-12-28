@@ -1,0 +1,65 @@
+---
+import type { Dict } from '../i18n/pl';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  t: Dict;
+  altHref: string;
+}
+
+const { t, altHref } = Astro.props;
+const altLang = t.lang === 'pl' ? 'en' : 'pl';
+const href = (id: string) => `${t.path}#${id}`;
+const pill = 'flex min-h-9 min-w-10 items-center justify-center rounded-full px-2.5';
+---
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="sticky top-0 z-30 px-2 pt-2 sm:px-4 sm:pt-3">
+  <nav aria-label={t.nav.main} class="mx-auto flex max-w-(--page) items-center gap-1 rounded-full border border-edge bg-(--nav) py-1.5 pr-1.5 pl-3.5 min-[360px]:gap-2 min-[360px]:pl-5 backdrop-blur-lg">
+    <a href={href('top')} aria-label={t.nav.home} class="logo-link mr-auto flex min-h-11 items-center gap-2 font-display text-[1.375rem] leading-none font-bold whitespace-nowrap min-[360px]:gap-2.5 min-[360px]:text-2xl lg:mr-4">
+      <Logo class="size-7 min-[360px]:size-8" />GS Design
+    </a>
+
+    <ul class="mr-auto hidden items-center lg:flex xl:gap-1">
+      {t.nav.links.filter((link) => link.main).map((link) => <li><a href={href(link.id)} data-nav={link.id} class="nav-link">{link.label}</a></li>)}
+    </ul>
+
+    <div role="group" aria-label={t.nav.language} class="flex text-[0.8125rem] font-semibold">
+      {
+        (['pl', 'en'] as const).map((code) =>
+          code === t.lang ? (
+            <span aria-current="true" class:list={[pill, 'hidden bg-card2 sm:flex']}>{code.toUpperCase()}</span>
+          ) : (
+            <a href={altHref} hreflang={altLang} lang={altLang} aria-label={`${code.toUpperCase()} – ${t.nav.switchTo}`} class:list={[pill, 'min-h-11 text-muted hover:text-fg']}>{code.toUpperCase()}</a>
+          ),
+        )
+      }
+    </div>
+
+    <button type="button" data-theme-toggle data-to-light={t.nav.toLight} data-to-dark={t.nav.toDark} aria-label={t.nav.toLight} class="icon-btn">
+      <Icon name="sun" size={20} class="icon-sun" />
+      <Icon name="moon" size={20} class="icon-moon" />
+    </button>
+
+    <a href={href(t.ids.contact)} class="btn hidden min-h-11 px-5 py-2.5 text-[0.9375rem] md:inline-flex">{t.nav.cta}</a>
+
+    <button type="button" data-menu-open aria-haspopup="dialog" aria-label={t.nav.menu} class="icon-btn lg:hidden">
+      <Icon name="menu" />
+    </button>
+  </nav>
+</header>
+
+<dialog class="menu" data-menu aria-label={t.nav.menu}>
+  <div class="flex min-h-full flex-col px-(--gutter) pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+    <div class="flex items-center justify-between">
+      <span class="flex items-center gap-2.5 font-display text-2xl leading-none font-bold"><Logo class="size-8" />GS Design</span>
+      <button type="button" data-menu-close aria-label={t.nav.close} class="icon-btn"><Icon name="close" /></button>
+    </div>
+    <ul class="my-auto py-6">
+      {t.nav.links.map((link, index) => <li class="menu-item" style={`--n: ${index}`}><a href={href(link.id)} class="menu-link">{link.label}</a></li>)}
+    </ul>
+    <a href={href(t.ids.contact)} class="btn menu-item w-full" style={`--n: ${t.nav.links.length}`}>{t.nav.cta}</a>
+  </div>
+</dialog>

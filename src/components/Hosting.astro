@@ -1,0 +1,32 @@
+---
+import type { Dict } from '../i18n/pl';
+import Icon, { type IconName } from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+const icons: IconName[] = ['account', 'globe', 'key', 'lock', 'mail'];
+---
+
+<section id={t.ids.hosting} class="wrap section" data-section>
+  <div class="grid items-end gap-x-16 gap-y-6 lg:grid-cols-2">
+    <SectionHead eyebrow={t.hosting.eyebrow} title={t.hosting.title} />
+    <p class="lead rv">{t.hosting.lead}</p>
+  </div>
+
+  <h3 class="h3 rv mt-14 mb-8 lg:mt-20">{t.hosting.listTitle}</h3>
+  <ol class="grid gap-x-8 lg:grid-cols-6 lg:gap-y-14">
+    {
+      t.hosting.items.map((item, index) => (
+        <li class:list={['step rv', index === 3 ? 'lg:col-span-4' : 'lg:col-span-2']} style={`--d: ${(index % 3) * 0.1}s`}>
+          <span class="step-icon"><Icon name={icons[index]} size={24} /></span>
+          <p class="max-w-[42rem]">{item}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <a href={`#${t.ids.contact}`} class="btn rv mt-12 w-full sm:w-auto">{t.hosting.cta}</a>
+</section>

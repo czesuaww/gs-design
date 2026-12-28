@@ -1,0 +1,42 @@
+---
+import type { Dict } from '../i18n/pl';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+/** Coraz jaśniejsza zieleń, a na końcu akcent: strona rusza. */
+const fills = ['deep-1', 'deep-2', 'deep-3', 'mango'];
+---
+
+<section id={t.ids.process} class="wrap section" data-section>
+  <div class="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
+    <SectionHead eyebrow={t.process.eyebrow} title={t.process.title} class="lg:sticky lg:top-32 lg:self-start" />
+    <ol class="stack">
+      {
+        t.process.steps.map((step, index) => (
+          <li style={`--i: ${index}; --c: var(--fill-${fills[index % fills.length]}); --on-c: ${index === t.process.steps.length - 1 ? 'var(--ink)' : '#f2f7f4'}`}>
+            <div class="flex items-start justify-between gap-6">
+              <h3 class="font-display text-[clamp(1.875rem,1.4rem+2vw,3rem)] leading-none font-bold tracking-[-0.015em]">{step.title}</h3>
+              <span class="font-display text-[clamp(1.875rem,1.4rem+2vw,3rem)] leading-none font-bold opacity-45" aria-hidden="true">{index + 1}</span>
+            </div>
+            <p class="mt-8 max-w-[34rem] text-[clamp(1.0625rem,1rem+0.4vw,1.25rem)] leading-normal sm:mt-14">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <ul class="mt-16 grid gap-3 sm:grid-cols-3 sm:gap-5 lg:mt-24">
+    {
+      t.process.stats.map((stat, index) => (
+        <li class="tilt rv rounded-[1.75rem] border border-edge bg-card p-6 lg:p-8" style={`--d: ${index * 0.08}s`}>
+          <p class="text-accent-lg font-display text-[clamp(1.75rem,1.2rem+1.8vw,2.625rem)] leading-tight font-bold tracking-[-0.01em]">{stat.value}</p>
+          <p class="mt-1 text-muted">{stat.label}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

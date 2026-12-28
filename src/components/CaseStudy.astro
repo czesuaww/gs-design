@@ -1,0 +1,28 @@
+---
+import type { Dict } from '../i18n/pl';
+
+interface Props {
+  item: Dict['work']['items'][number];
+  link: string;
+}
+
+const { item, link } = Astro.props;
+---
+
+<article>
+  <div class="case-stage rv" style={`--c: ${item.color}`}>
+    <div class="case-desktop">
+      <div class="browser-bar" aria-hidden="true"><span>{new URL(item.url).hostname}</span></div>
+      <img src={item.image} alt="" width="1600" height="900" loading="lazy" decoding="async" class="block h-auto w-full" />
+    </div>
+    {item.phone && <div class="case-phone"><img src={item.phone} alt="" width="620" height="979" loading="lazy" decoding="async" class="block h-auto w-full" /></div>}
+  </div>
+  <div class="rv mt-7 grid gap-x-16 gap-y-3 lg:mt-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto] lg:items-start">
+    <div>
+      <p class="text-[0.9375rem] text-muted">{item.tag}</p>
+      <h3 class="h3 mt-1">{item.name}</h3>
+    </div>
+    <p class="max-w-[36rem] text-[1.0625rem] text-muted">{item.text}</p>
+    <a href={item.url} target="_blank" rel="noopener" class="link">{link}</a>
+  </div>
+</article>

@@ -1,0 +1,286 @@
+/* Małe ilustracje w kafelkach usług. Kolor przewodni kafelka to --c. */
+@layer components {
+  .v-paper {
+    fill: var(--ink);
+  }
+  .v-soft {
+    fill: rgb(255 255 255 / 0.2);
+  }
+  .v-mid {
+    fill: rgb(255 255 255 / 0.55);
+  }
+  .v-white {
+    fill: #fff;
+  }
+  .v-c {
+    fill: var(--c);
+  }
+  .v-c-soft {
+    fill: color-mix(in oklab, var(--c) 45%, var(--ink));
+  }
+  .v-line {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .v-line-ink {
+    stroke: var(--ink);
+  }
+  .v-line-white {
+    stroke: #fff;
+  }
+  .tile svg * {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .tile svg .v-from-left {
+    transform-origin: left center;
+  }
+  .tile svg .v-from-bottom {
+    transform-origin: center bottom;
+  }
+  .tile svg .v-wipe {
+    transform: translateX(-82px);
+  }
+  .v-pane:not(:first-of-type) {
+    opacity: 0;
+  }
+}
+
+@keyframes v-pin {
+  0% {
+    transform: translateY(-46px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  16%,
+  24%,
+  90% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  20% {
+    transform: translateY(-7px);
+  }
+  96%,
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+@keyframes v-ring {
+  0%,
+  15% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  45%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes v-tabs {
+  0%,
+  28% {
+    transform: translateX(0);
+  }
+  34%,
+  61% {
+    transform: translateX(46px);
+  }
+  67%,
+  94% {
+    transform: translateX(92px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes v-pane {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  5%,
+  30% {
+    opacity: 1;
+    transform: none;
+  }
+  34%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes v-pick {
+  0%,
+  22% {
+    transform: translate(0, 0);
+  }
+  32%,
+  55% {
+    transform: translate(44px, 22px);
+  }
+  65%,
+  88% {
+    transform: translate(22px, 44px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes v-badge {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+}
+@keyframes v-wipe {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+  50%,
+  70% {
+    transform: translateX(-164px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes v-scan {
+  0%,
+  8% {
+    transform: translate(0, 0);
+  }
+  28%,
+  36% {
+    transform: translate(26px, 24px);
+  }
+  56%,
+  64% {
+    transform: translate(-4px, 48px);
+  }
+  92%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes v-light {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  12%,
+  88% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+@keyframes v-lock {
+  0%,
+  18% {
+    transform: translateY(-7px);
+  }
+  26%,
+  90% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes v-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes v-bubble {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  8%,
+  88% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes v-check {
+  0%,
+  34% {
+    stroke-dashoffset: 1;
+  }
+  46%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v-pin {
+    animation: v-pin 5s var(--out) infinite;
+  }
+  .v-ring {
+    animation: v-ring 5s ease-out infinite;
+  }
+  .v-tab {
+    animation: v-tabs 7.5s var(--morph) infinite;
+  }
+  .v-pane {
+    animation: v-pane 7.5s ease-out infinite both;
+    animation-delay: calc(var(--n) * 2.5s);
+  }
+  .v-pick {
+    animation: v-pick 6s var(--morph) infinite;
+  }
+  .v-badge {
+    animation: v-badge 2s ease-in-out infinite;
+  }
+  .v-wipe {
+    animation: v-wipe 6s var(--morph) infinite;
+  }
+  .v-scan {
+    animation: v-scan 6s ease-in-out infinite;
+  }
+  .v-light {
+    animation: v-light 6s var(--out) infinite both;
+    animation-delay: calc(var(--n) * 1.6s);
+  }
+  .v-lock {
+    animation: v-lock 5s var(--spring) infinite;
+  }
+  .v-blink {
+    animation: v-blink 1.6s steps(1) infinite;
+    animation-delay: calc(var(--n) * 0.35s);
+  }
+  .v-bubble {
+    animation: v-bubble 6s var(--spring) infinite both;
+    animation-delay: calc(var(--n) * 1s);
+  }
+  .v-check {
+    stroke-dasharray: 1;
+    animation: v-check 6s ease-out infinite both;
+    animation-delay: 1s;
+  }
+}

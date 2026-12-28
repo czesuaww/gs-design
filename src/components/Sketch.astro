@@ -1,0 +1,48 @@
+---
+/** Szkic strony w kolorze projektu, dopóki nie ma prawdziwego zrzutu. */
+interface Props {
+  variant: number;
+}
+
+const { variant } = Astro.props;
+const range = (length: number) => Array.from({ length }, (_, i) => i);
+---
+
+<svg class="pan block w-full" viewBox="0 0 320 420" aria-hidden="true" style="color: var(--c)">
+  <rect width="320" height="420" fill="#fff"></rect>
+  <rect x="18" y="14" width="42" height="10" rx="5" fill="#0d2226"></rect>
+  {range(3).map((i) => <rect x={204 + i * 34} y="16" width="24" height="6" rx="3" fill="#cfdad8" />)}
+  {variant === 0 && (
+    <Fragment>
+      <rect x="18" y="38" width="284" height="124" rx="12" fill="currentColor" />
+      <rect x="36" y="74" width="150" height="16" rx="6" fill="#0d2226" />
+      <rect x="36" y="98" width="104" height="16" rx="6" fill="#0d2226" />
+      <rect x="36" y="126" width="62" height="20" rx="10" fill="#fff" />
+      {range(4).map((i) => <rect x={18 + (i % 2) * 146} y={178 + Math.floor(i / 2) * 92} width="138" height="82" rx="10" fill={i % 3 === 0 ? 'currentColor' : '#e6eeec'} opacity={i % 3 === 0 ? 0.5 : 1} />)}
+    </Fragment>
+  )}
+  {variant === 1 && (
+    <Fragment>
+      <rect x="18" y="48" width="130" height="16" rx="6" fill="#0d2226" />
+      <rect x="18" y="72" width="96" height="16" rx="6" fill="#0d2226" />
+      <rect x="18" y="100" width="120" height="6" rx="3" fill="#cfdad8" />
+      <rect x="18" y="112" width="104" height="6" rx="3" fill="#cfdad8" />
+      <rect x="18" y="132" width="66" height="20" rx="10" fill="currentColor" />
+      <rect x="164" y="40" width="138" height="136" rx="69" fill="currentColor" />
+      {range(3).map((i) => <rect x={18 + i * 97} y="198" width="90" height="106" rx="10" fill={i === 1 ? 'currentColor' : '#e6eeec'} />)}
+      <rect x="18" y="322" width="284" height="80" rx="10" fill="#e6eeec" />
+    </Fragment>
+  )}
+  {variant === 2 && (
+    <Fragment>
+      <rect x="18" y="38" width="184" height="150" rx="12" fill="currentColor" />
+      <rect x="210" y="38" width="92" height="71" rx="12" fill="#e6eeec" />
+      <rect x="210" y="117" width="92" height="71" rx="12" fill="#0d2226" />
+      <rect x="18" y="208" width="190" height="18" rx="6" fill="#0d2226" />
+      <rect x="18" y="238" width="240" height="6" rx="3" fill="#cfdad8" />
+      <rect x="18" y="250" width="210" height="6" rx="3" fill="#cfdad8" />
+      <rect x="18" y="276" width="138" height="126" rx="12" fill="#e6eeec" />
+      <rect x="164" y="276" width="138" height="126" rx="12" fill="currentColor" opacity=".55" />
+    </Fragment>
+  )}
+</svg>

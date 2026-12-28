@@ -1,0 +1,13 @@
+---
+interface Props {
+  text: string;
+  /** Numer pierwszego słowa, gdy nagłówek składa się z kilku części. */
+  start?: number;
+  class?: string;
+}
+
+const { text, start = 0, class: className } = Astro.props;
+const words = text.split(' ');
+---
+
+{words.map((word, index) => <Fragment>{index > 0 && ' '}<span class="word"><span class={className} style={`--n: ${start + index}`}>{word}</span></span></Fragment>)}

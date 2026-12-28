@@ -1,0 +1,71 @@
+---
+import type { Dict } from '../i18n/pl';
+import { SITE } from '../config';
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+const f = t.contact.form;
+const label = 'flex flex-col gap-1.5 text-[0.9375rem] font-semibold';
+const handle = (url: string) => new URL(url).pathname.slice(1);
+---
+
+<section id={t.ids.contact} class="px-2 sm:px-4" data-section data-contact>
+  <div class="mx-auto max-w-[96rem] rounded-t-[2rem] bg-bg2 lg:rounded-t-[3rem]">
+  <div class="wrap section grid gap-x-16 gap-y-12 lg:grid-cols-2">
+    <div>
+      <SectionHead eyebrow={t.contact.eyebrow} title={t.contact.title} />
+      <p class="lead rv mt-6">{t.contact.lead}</p>
+      <ul class="rv mt-8 grid grid-cols-2 gap-2.5">
+        <li class="col-span-2"><a href={`tel:${SITE.phone}`} class="contact-tile font-display text-[clamp(1.5rem,1.2rem+1.4vw,2.125rem)] leading-tight font-bold"><Icon name="phone" size={28} />{t.contact.phoneDisplay}</a></li>
+        <li class="col-span-2"><a href={`mailto:${SITE.email}`} class="contact-tile"><Icon name="mail" />{SITE.email}</a></li>
+        <li class="col-span-2 sm:col-span-1 lg:col-span-2 xl:col-span-1"><a href={SITE.whatsapp} target="_blank" rel="noopener" class="contact-tile"><Icon name="chat" />WhatsApp</a></li>
+        <li class="col-span-2 sm:col-span-1 lg:col-span-2 xl:col-span-1"><a href={SITE.facebook} target="_blank" rel="noopener" aria-label={`Facebook: ${handle(SITE.facebook)}`} class="contact-tile"><Icon name="facebook" />{handle(SITE.facebook)}</a></li>
+        <li class="col-span-2"><a href={SITE.instagram} target="_blank" rel="noopener" aria-label={`Instagram: ${handle(SITE.instagram)}`} class="contact-tile"><Icon name="instagram" />{handle(SITE.instagram)}</a></li>
+      </ul>
+    </div>
+
+    <form
+      data-contact-form
+      data-sending={f.sending}
+      data-success={f.success}
+      data-error={f.error}
+      action="/contact.php"
+      method="POST"
+      class="rv flex flex-col gap-4 rounded-[1.75rem] bg-card p-5 sm:p-8 lg:self-start"
+    >
+      <input type="hidden" name="_language" value={t.lang} />
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+      <label class={label}>
+        {f.name}
+        <input type="text" name="name" required autocomplete="given-name" class="field" />
+      </label>
+      <label class={label}>
+        {f.contact}
+        <input type="text" name="contact" required autocomplete="email" class="field" />
+      </label>
+      <label class={label}>
+        {f.industry}
+        <input type="text" name="industry" class="field" />
+      </label>
+      <label class={label}>
+        {f.message}
+        <textarea name="message" rows="4" required class="field resize-y"></textarea>
+      </label>
+      <label class="flex items-start gap-3 text-sm text-muted">
+        <input type="checkbox" name="consent" value="yes" required class="mt-0.5 size-6 shrink-0 accent-(--fill-mango)" />
+        <span>
+          {f.consentBefore}<a href={t.privacyPath} class="text-fg underline underline-offset-4">{f.consentLink}</a>{f.consentAfter}
+        </span>
+      </label>
+      <button type="submit" class="btn w-full disabled:opacity-60">{f.submit}</button>
+      <p data-form-status role="status" aria-live="polite" class="min-h-6 text-sm"></p>
+    </form>
+  </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import type { Dict } from '../i18n/pl';
+import { SITE } from '../config';
+import Icon from './Icon.astro';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+---
+
+<div class="action-bar" data-action-bar>
+  <a href={`tel:${SITE.phone}`} class="btn flex-1 gap-2 bg-card2 px-4 text-fg"><Icon name="phone" size={20} />{t.nav.call}</a>
+  <a href={`#${t.ids.contact}`} class="btn flex-[1.4] px-4">{t.nav.cta}</a>
+</div>

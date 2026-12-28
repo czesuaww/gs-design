@@ -1,0 +1,19 @@
+---
+import type { Dict } from '../i18n/pl';
+import { SITE } from '../config';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+---
+
+<footer class="px-2 pb-2 sm:px-4 sm:pb-4">
+  <div class="mx-auto flex max-w-[96rem] flex-wrap items-center justify-between gap-x-8 gap-y-1 rounded-b-[2rem] bg-bg2 px-(--gutter) py-5 text-sm text-muted lg:rounded-b-[3rem]">
+    <span>© {new Date().getFullYear()} {SITE.name} · {SITE.owner}</span>
+    <span>
+      <a href={t.privacyPath} class="inline-flex min-h-11 items-center underline underline-offset-4">{t.footer.privacy}</a>{' '}· {t.footer.taxId} {SITE.nip}
+    </span>
+  </div>
+</footer>

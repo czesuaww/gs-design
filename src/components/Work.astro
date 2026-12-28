@@ -1,0 +1,63 @@
+---
+import type { Dict } from '../i18n/pl';
+import CaseStudy from './CaseStudy.astro';
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+import Sketch from './Sketch.astro';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+/** Na stronę trafiają tylko gotowe realizacje (z adresem). Jedna dostaje całą szerokość, od dwóch włącza się karuzela. */
+const items = t.work.items.filter((item) => item.url);
+const single = items.length === 1;
+---
+
+<section id={t.ids.work} class="pb-(--section)" data-section data-work>
+  {single ? (
+    <div class="wrap">
+      <SectionHead eyebrow={t.work.eyebrow} title={t.work.title} />
+      <div class="mt-8 lg:mt-12"><CaseStudy item={items[0]} link={t.work.link} /></div>
+    </div>
+  ) : (
+    <Fragment>
+  <div class="wrap flex items-end justify-between gap-6">
+    <SectionHead eyebrow={t.work.eyebrow} title={t.work.title} />
+    <div class="hidden gap-2 sm:flex">
+      <button type="button" data-carousel-prev aria-label={t.work.prev} class="icon-btn"><Icon name="prev" /></button>
+      <button type="button" data-carousel-next aria-label={t.work.next} class="icon-btn"><Icon name="next" /></button>
+    </div>
+  </div>
+
+  <div class="carousel mt-8 lg:mt-12" data-carousel tabindex="0" role="region" aria-label={t.work.title}>
+    {
+      items.map((item, index) => (
+        <article class:list={['project rv', item.image && 'is-wide']} style={`--c: ${item.color}`}>
+          <div class="shot" data-live>
+            <div class="shot-window">
+              {item.image ? (
+                <img src={item.image} alt="" width="1600" height="900" loading="lazy" decoding="async" draggable="false" class="h-full w-full object-cover" />
+              ) : (
+                <Sketch variant={index % 3} />
+              )}
+            </div>
+          </div>
+          <div class="px-1 pt-5">
+            <p class="text-[0.9375rem] text-muted">{item.tag}</p>
+            <h3 class="h3 mt-1">{item.name}</h3>
+            <p class="mt-2 max-w-[32rem] text-muted">{item.text}</p>
+            {item.url && <a href={item.url} target="_blank" rel="noopener" class="link">{t.work.link}</a>}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="wrap mt-4" aria-hidden="true">
+    <div class="carousel-track"><div class="carousel-thumb" data-carousel-thumb></div></div>
+  </div>
+    </Fragment>
+  )}
+</section>

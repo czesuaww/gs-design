@@ -1,0 +1,46 @@
+---
+import type { Dict } from '../i18n/pl';
+import Words from './Words.astro';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+
+const site = t.work.items[0];
+---
+
+<section class="relative" data-hero>
+  <canvas class="dots" data-dots aria-hidden="true"></canvas>
+
+  <div class="wrap relative pt-10 pb-16 sm:pt-14 lg:pb-24">
+    <p class="eyebrow now">{t.hero.eyebrow}</p>
+    <h1 class="display now-words mt-5">
+      <Words text={t.hero.titleStart} />{' '}<br class="hidden sm:inline" /><Words text={t.hero.titleAccent} start={t.hero.titleStart.split(' ').length} class="text-accent-lg" />
+    </h1>
+
+    <div class="mt-9 grid items-center gap-x-16 gap-y-12 lg:mt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      <div>
+        <p class="lead now max-w-[34rem]" style="--d: .3s">{t.hero.lead}</p>
+        <div class="now mt-8 flex flex-col gap-3 min-[26rem]:flex-row min-[26rem]:flex-wrap" style="--d: .4s">
+          <a href={`#${t.ids.contact}`} class="btn">{t.hero.primary}</a>
+          <a href={`#${t.ids.work}`} class="btn btn-ghost">{t.hero.secondary}</a>
+        </div>
+        <ul class="now mt-9 flex flex-wrap gap-x-7 gap-y-1.5 border-t border-edge pt-5 text-[0.9375rem] text-muted" style="--d: .5s">
+          {t.hero.facts.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="stage now" data-live data-tilt aria-hidden="true" style="--d: .35s">
+        <div class="stage-view">
+          <div class="stage-window">
+            <div class="browser-bar"><span>{new URL(site.url).hostname}</span></div>
+            <img src={site.image} srcset={`${site.imageSmall} 960w, ${site.image} 1600w`} sizes="(min-width: 64rem) 40rem, 92vw" alt="" width="1600" height="900" decoding="async" fetchpriority="low" />
+            <img class="stage-phone" src={site.phoneHero} alt="" width="480" height="758" decoding="async" fetchpriority="low" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

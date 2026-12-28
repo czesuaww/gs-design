@@ -1,0 +1,16 @@
+---
+import Words from './Words.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  class?: string;
+}
+
+const { eyebrow, title, class: className } = Astro.props;
+---
+
+<div class={className}>
+  <p class="eyebrow rv">{eyebrow}</p>
+  <h2 class="h2 rv-words mt-4"><Words text={title} /></h2>
+</div>

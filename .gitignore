@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+gs-private/config.php
+gs-private/vendor/
+.DS_Store
+umowa/

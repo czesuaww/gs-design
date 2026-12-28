@@ -1,0 +1,42 @@
+---
+import type { Dict } from '../i18n/pl';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+---
+
+<section id={t.ids.pricing} class="px-2 sm:px-4" data-section>
+  <div class="mx-auto max-w-[96rem] rounded-[2rem] bg-bg2 lg:rounded-[3rem]">
+    <div class="wrap section">
+      <div class="grid items-end gap-x-16 gap-y-8 lg:grid-cols-2">
+        <SectionHead eyebrow={t.pricing.eyebrow} title={t.pricing.title} />
+        <div class="rv rounded-[1.75rem] bg-card p-6 sm:p-8">
+          <p class="font-display text-[clamp(1.5rem,1.2rem+1.2vw,2.125rem)] leading-tight font-bold tracking-[-0.01em] text-accent-lg">{t.pricing.highlight}</p>
+          <p class="mt-2 text-[1.0625rem]">{t.pricing.note}</p>
+        </div>
+      </div>
+
+      <ul class="mt-12 grid gap-3 sm:gap-4 lg:mt-14 lg:grid-cols-3">
+        {
+          t.pricing.plans.map((plan, index) => (
+            <li class:list={['plan rv', plan.featured && 'is-featured']} style={`--d: ${index * 0.08}s`}>
+              <h3 class="h3">{plan.title}</h3>
+              <p class="plan-price">{plan.price}</p>
+              <ul class="plan-list">{plan.features.map((feature) => <li>{feature}</li>)}</ul>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="rv mt-12 grid gap-x-16 gap-y-2 lg:mt-20 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center">
+        <h3 class="h3">{t.pricing.careTitle}</h3>
+        <p class="max-w-[44rem] text-muted">{t.pricing.careText}</p>
+        <a href={`#${t.ids.contact}`} class="btn mt-6 lg:mt-0">{t.pricing.cta}</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,151 @@
+/* Okno w hero: prawdziwa realizacja płynnie przechodzi z komputera w telefon.
+   Wymiary w cqw, czyli w % szerokości sceny: d* = komputer, p* = telefon. */
+@layer components {
+  .stage {
+    --dh: 62;
+    --dy: 0;
+    --pw: 36;
+    --ph: 62;
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 100 / 63;
+  }
+  @media (max-width: 63.99rem) {
+    .stage {
+      --dy: 12;
+      --pw: 50;
+      --ph: 85;
+      aspect-ratio: 100 / 86;
+    }
+  }
+  .stage-view {
+    position: absolute;
+    inset: 0;
+    transform: perspective(1200px) rotateX(calc(var(--ry, 0) * -5deg)) rotateY(calc(var(--rx, 0) * 6deg));
+    transition: transform 0.4s ease-out;
+  }
+  .stage-window {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100cqw;
+    height: calc(var(--dh) * 1cqw);
+    translate: 0 calc(var(--dy) * 1cqw);
+    border-radius: 1.8cqw;
+    overflow: clip;
+    background: var(--card);
+    box-shadow:
+      0 0 0 1px var(--edge2),
+      0 5cqw 9cqw -5cqw rgb(0 0 0 / 0.55);
+  }
+  .stage-window img {
+    position: absolute;
+    inset: 5.4cqw 0 0;
+    width: 100%;
+    height: calc(100% - 5.4cqw);
+    object-fit: cover;
+    object-position: top;
+  }
+  .stage-phone {
+    opacity: 0;
+  }
+
+  /* Pasek przeglądarki, wspólny dla hero i realizacji */
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 5.4cqw;
+    background: color-mix(in oklab, var(--fg) 7%, var(--card));
+  }
+  .browser-bar span {
+    padding: 0.55em 1.6em;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--fg) 9%, transparent);
+    font-size: max(1.65cqw, 8px);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* Realizacja na pełną szerokość: komputer i telefon razem */
+  .case-stage {
+    container-type: inline-size;
+    position: relative;
+    padding: clamp(1rem, 4cqw, 4rem) clamp(1rem, 4vw, 4rem) 0;
+    border-radius: clamp(1.75rem, 1.4rem + 1.4vw, 3rem);
+    background: var(--c);
+    overflow: clip;
+  }
+  .case-desktop {
+    width: 82%;
+    border-radius: 1.4cqw 1.4cqw 0 0;
+    overflow: clip;
+    background: var(--card);
+    box-shadow: 0 3cqw 6cqw -2cqw rgb(0 0 0 / 0.4);
+  }
+  .case-desktop .browser-bar {
+    height: 4cqw;
+  }
+  .case-phone {
+    position: absolute;
+    right: clamp(1rem, 5cqw, 4.5rem);
+    bottom: -3cqw;
+    width: 25%;
+    border: max(0.6cqw, 4px) solid var(--ink);
+    border-radius: 3.4cqw;
+    overflow: clip;
+    box-shadow: 0 3cqw 6cqw -1cqw rgb(0 0 0 / 0.5);
+  }
+}
+
+@keyframes morph {
+  0%,
+  38%,
+  100% {
+    width: 100cqw;
+    height: calc(var(--dh) * 1cqw);
+    translate: 0 calc(var(--dy) * 1cqw);
+    border-radius: 1.8cqw;
+  }
+  50%,
+  88% {
+    width: calc(var(--pw) * 1cqw);
+    height: calc(var(--ph) * 1cqw);
+    translate: calc((100 - var(--pw)) / 2 * 1cqw) 0;
+    border-radius: 4.6cqw;
+  }
+}
+@keyframes show-phone {
+  0%,
+  39%,
+  98%,
+  100% {
+    opacity: 0;
+  }
+  48%,
+  89% {
+    opacity: 1;
+  }
+}
+@keyframes case-rise {
+  from {
+    translate: 0 14cqw;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage-window {
+    animation: morph 12s var(--morph) infinite;
+  }
+  .stage-phone {
+    animation: show-phone 12s linear infinite;
+  }
+  @supports (animation-timeline: view()) {
+    .case-phone {
+      animation: case-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
